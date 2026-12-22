@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuéntame tu encargo</title>
+<meta name="description" content="Encargos de Ale Marín: portadas de libro, ilustraciones y retratos. Mira precios, cómo trabajo y cuéntame tu idea.">
+<meta property="og:title" content="Encargos de Ale Marín"><meta property="og:description" content="Portadas de libro, ilustraciones y retratos. Mira precios y cuéntame tu idea."><meta property="og:url" content="https://encargos.alemf.es/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Cg fill='%23f7a8c4'%3E%3Ccircle cy='-30' r='24'/%3E%3Ccircle cx='28.5' cy='-9' r='24'/%3E%3Ccircle cx='17.6' cy='24' r='24'/%3E%3Ccircle cx='-17.6' cy='24' r='24'/%3E%3Ccircle cx='-28.5' cy='-9' r='24'/%3E%3C/g%3E%3Ccircle r='14' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:only light;--ink:#2b272a;--g:#6f6870;--line:#bdb8bd;--p:#b8487f;--s:#fbe3ee;--f:Poppins,"Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#fffcfe;color:var(--ink);font:400 16px/1.6 var(--f);overflow-x:clip}
+#bg{opacity:.65;position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:680px;margin:auto;padding:28px 16px 56px}
+p{margin:0 0 1em}.hola{text-align:center;margin:0 0 10px}.hola svg{display:block;width:92px;margin:0 auto 4px}.hola span,h1 mark{color:var(--p)}
+#lazo{display:block;margin:0 auto;padding:4px 8px;border:0;background:none}#lazo:hover svg{transform:scale(1.08)}#lazo svg{transition:transform .15s}
+#caja{border:2px solid var(--line);background:#ffffffd9}
+header{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-bottom:2px solid var(--line);color:var(--g)}
+header b{font-weight:400;color:var(--p)}header svg{width:22px;margin-left:auto}
+#back{border:0;background:none;padding:0 12px 0 0;min-height:46px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#bar{height:4px;margin-top:-2px}#bar i{display:block;height:100%;width:20%;background:#f3b3d0;transition:width .3s}
+section{padding:18px 16px 22px}
+h1{font:600 21px/1.35 var(--f);margin:0 0 6px;outline:0;text-transform:lowercase;text-wrap:balance}
+button,.go{font:400 16px/1.2 var(--f);text-transform:lowercase;color:inherit;cursor:pointer;min-height:46px;border:2px solid var(--line);border-radius:0;padding:11px 18px;background:#fff;text-decoration:none;display:inline-block}
+.go{background:var(--s);border-color:#e9a9c7;font-weight:600}button:hover,.go:hover{border-color:var(--p)}.go:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}h1:focus-visible{outline:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.eg a{color:inherit;display:inline-block;padding:6px 0}.eg{font-size:13px;color:var(--g);margin:14px 0 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.grid button{padding:6px;text-align:left;text-transform:none;display:flex;flex-direction:column;align-items:stretch}
+.grid button[aria-pressed=true]{border-color:var(--p);background:var(--s)}
+.grid svg,.grid img{display:block;width:100%;height:auto}#types img{aspect-ratio:4/3;object-fit:cover}
+.grid b{font-weight:600;text-transform:lowercase;padding:9px 4px 1px}.grid span{font-size:14px;line-height:1.4;padding:0 4px 6px;color:var(--g)}
+@media(min-width:560px){#styles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:559px){#styles{grid-template-columns:1fr}#styles button{display:grid;grid-template-columns:112px 1fr;column-gap:10px}#styles svg,#styles img{grid-row:1/3}#styles b{align-self:end}}
+.price{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;margin-top:14px;align-items:start}
+#pic svg{display:block;width:100%;height:auto;border:2px solid var(--line)}
+#what{margin:0;text-transform:lowercase;color:var(--g)}#range{font-size:clamp(28px,8vw,42px);font-weight:600;line-height:1.25;margin:0 0 10px;white-space:nowrap}#range{background:linear-gradient(transparent 62%,var(--s) 62%);width:fit-content}
+#terms{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}#terms li{border:2px solid var(--line);background:#fff;padding:10px 12px}#terms b{font-weight:600;text-transform:lowercase}#terms b::after{content:" . . . ";font-weight:400}
+.ok{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}.ok input{width:22px;height:22px;flex:none;accent-color:var(--p)}
+form label{display:block;font-weight:600;text-transform:lowercase;margin:14px 0 4px}form small{font-weight:400;font-size:14px}
+#sube{position:relative;border:2px dashed var(--line);background:#fff;min-height:64px;display:grid;place-items:center;color:var(--p)}#sube:focus-within{outline:2px solid var(--p);outline-offset:2px}#fotos{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#minis button{position:relative;padding:0;width:84px;height:84px}#minis img{display:block;width:100%;height:100%;object-fit:cover}#minis span{position:absolute;right:0;bottom:0;background:#fff;color:var(--p);font-size:13px;line-height:1;padding:4px 6px}
+input[type=text],input[type=email],textarea,select{width:100%;font:400 16px/1.5 var(--f);color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:0;padding:10px 12px;min-height:48px}
+textarea{resize:vertical}#err{font-weight:600;color:var(--p);margin:12px 0 0}
+#styles img{aspect-ratio:.64;object-fit:cover;object-position:right}
+#styles.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}#styles.cuatro button{display:flex}#styles.cuatro img{aspect-ratio:4/3;object-position:50%}#styles.cuatro b{align-self:auto;line-height:1.3}
+#pic img{display:block;width:auto;height:auto;max-width:100%;max-height:340px;border:2px solid var(--line)}
+@media(max-width:559px){.price:has(#pic img){grid-template-columns:minmax(0,1fr)}#pic img{max-height:260px}}
+#folio{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between;border:2px solid var(--line);background:#fff;padding:18px 16px;color:var(--ink);text-decoration:none}#folio:hover{border-color:var(--p)}#folio b{font-size:20px;font-weight:600;color:var(--p)}#folio span{text-decoration:underline;text-underline-offset:3px;font-size:14px}
+/* dibujos: l1 línea, l2 color plano, l3 elaborado */
+.f{fill:var(--c)}.n{fill:none;stroke:#6f6672;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.l1 .f{fill:#fffdfe;stroke:#6f6672;stroke-width:4;stroke-linejoin:round}.l1 .bg{stroke:none}
+.x{display:none}.l3 .x{display:inline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="bg" aria-hidden="true"><defs><radialGradient id="pet"><stop offset=".45" stop-color="#fbcfe2"/><stop offset="1" stop-color="#fbcfe2" stop-opacity="0"/></radialGradient><radialGradient id="nube"><stop stop-color="#fcd9e8"/><stop offset="1" stop-color="#fcd9e8" stop-opacity="0"/></radialGradient><radialGradient id="cen"><stop offset=".4" stop-color="#fffcfe"/><stop offset="1" stop-color="#fffcfe" stop-opacity="0"/></radialGradient>
+<symbol id="flor" viewBox="-60 -60 120 120" width="120" height="120" x="-60" y="-60"><g fill="url(#pet)"><circle cy="-30" r="27"/><circle cx="28.5" cy="-9" r="27"/><circle cx="17.6" cy="24" r="27"/><circle cx="-17.6" cy="24" r="27"/><circle cx="-28.5" cy="-9" r="27"/></g><circle r="17" fill="url(#cen)"/></symbol></defs>
+<circle cx="16%" cy="20%" r="150" fill="url(#nube)"/><circle cx="88%" cy="46%" r="120" fill="url(#nube)"/><circle cx="20%" cy="92%" r="140" fill="url(#nube)"/>
+<svg x="9%" y="72%" overflow="visible"><use href="#flor"/></svg><svg x="97%" y="66%" overflow="visible"><use href="#flor"/></svg><svg x="80%" y="95%" overflow="visible"><use href="#flor"/></svg><svg x="90%" y="9%" overflow="visible"><use href="#flor"/></svg></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="noche" x2="0" y2="1"><stop stop-color="#d9cdf0"/><stop offset=".7" stop-color="#e3c3e6"/><stop offset="1" stop-color="#f7a8c4"/></linearGradient>
+<linearGradient id="mar" x2="0" y2="1"><stop stop-color="#cfdaf8"/><stop offset="1" stop-color="#a9b6e6"/></linearGradient>
+<linearGradient id="tarde" x2="0" y2="1"><stop stop-color="#fff0c9"/><stop offset="1" stop-color="#fbd3de"/></linearGradient>
+<linearGradient id="fondo" x2="1" y2="1"><stop stop-color="#cfe6d6"/><stop offset="1" stop-color="#9dbfae"/></linearGradient>
+</defs></svg>
+<main>
+<p class="hola"><button id="lazo" type="button" aria-label="Volver al inicio"><svg viewBox="0 0 160 100" aria-hidden="true" fill="#fff" stroke="#7d767c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="15 3 22 2.5"><path d="M74 48Q62 74 42 88M86 48Q98 74 118 88" fill="none"/><path d="M74 42Q42 6 20 13Q10 20 15 42Q12 62 24 66Q46 68 74 46ZM86 42Q118 6 140 13Q150 20 145 42Q148 62 136 66Q114 68 86 46Z" fill="#fce4ee"/><path d="M68 43Q50 36 36 40M92 43Q110 36 124 40" fill="none"/><rect x="68" y="32" width="24" height="24" rx="9"/></svg></button>bienvenid@ a mis <span>encargos</span></p>
+<div id="caja">
+<header><button id="back" type="button" hidden>atrás</button><b>encargos</b> | <span id="num"></span><svg viewBox="-60 -60 120 120" aria-hidden="true"><g fill="#f7bcd5"><circle cy="-30" r="24"/><circle cx="28.5" cy="-9" r="24"/><circle cx="17.6" cy="24" r="24"/><circle cx="-17.6" cy="24" r="24"/><circle cx="-28.5" cy="-9" r="24"/></g><circle r="14" fill="#fff"/></svg></header>
+<div id="bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+
+<section id="s-tipo"><h1 tabindex="-1">¿Qué tipo de encargo quieres?</h1>
+<p>En un par de minutos sabrás cuánto cuesta y cómo trabajo :)</p>
+<div class="grid" id="types"></div>
+<p class="eg"><a href="https://www.instagram.com/ale_mariiin" target="_blank" rel="noopener">@ale_mariiin</a></p></section>
+
+<section id="s-estilo" hidden><h1 tabindex="-1" id="tit"></h1>
+<p id="sub"></p>
+<div class="grid" id="styles"></div>
+<p class="eg" id="nota"></p></section>
+
+<section id="s-precio" hidden><h1 tabindex="-1">Este es el rango de precios</h1>
+<div class="price"><div id="pic"></div><div>
+<p id="what"></p><p id="range"></p>
+<p id="expl"></p>
+<p><strong>¿Te parece bien?</strong></p>
+<div class="row"><button class="go" id="yes" type="button">Sí, continuar</button><button id="no" type="button">No, se me va</button></div></div></div></section>
+
+<section id="s-no" hidden><h1 tabindex="-1">Gracias por mirarlo</h1>
+<p>Entiendo que ahora no encaje con tu presupuesto. Si más adelante cambia, aquí me tienes.</p>
+<div class="row"><button id="other" type="button">Ver otras opciones</button></div></section>
+
+<section id="s-cond" hidden><h1 tabindex="-1">Así trabajo</h1>
+<ul id="terms"></ul>
+<label class="ok" for="accept"><input type="checkbox" id="accept">He leído las condiciones y me parecen bien</label>
+<div class="row"><button class="go" id="agree" type="button" disabled>Continuar</button></div></section>
+
+<section id="s-port" hidden><h1 tabindex="-1">Antes de contarme tu idea, mira mi portfolio</h1>
+<p>Aquí sí que son trabajos míos. Échale un vistazo para ver si mi estilo encaja con lo que buscas.</p>
+<a id="folio" href="https://portfolio.alemf.es" target="_blank" rel="noopener"><b>portfolio.alemf.es</b><span>abrir en otra pestaña</span></a>
+<div class="row"><button class="go" id="visto" type="button">Me gusta, continuar</button></div></section>
+
+<section id="s-idea" hidden><h1 tabindex="-1">Ahora sí, cuéntame tu idea</h1>
+<form id="form" novalidate>
+<label for="nombre">Tu nombre</label><input type="text" id="nombre" autocomplete="name" maxlength="80">
+<label for="correo">Tu correo</label><input type="email" id="correo" autocomplete="email" maxlength="120" placeholder="Para poder contestarte">
+<label for="idea">¿Qué tienes pensado?</label><textarea id="idea" rows="5" maxlength="1500" placeholder="Personajes, ambiente, colores, para qué lo vas a usar…"></textarea>
+<label for="plazo">¿Necesitas una fecha de entrega concreta? <small>(opcional)</small></label><input type="text" id="plazo" maxlength="120" placeholder="Por ejemplo: antes del 15 de marzo">
+<label for="fotos">Imágenes de referencia <small>(opcional, hasta 5)</small></label>
+<div id="sube"><input type="file" id="fotos" accept="image/*" multiple><span aria-hidden="true">+ subir imágenes</span></div>
+<div id="minis"></div>
+<p id="err" role="alert" hidden></p>
+<div class="row"><button class="go" id="make" type="submit">Enviar encargo</button></div></form></section>
+
+<section id="s-gracias" hidden><h1 tabindex="-1">¡Encargo enviado!</h1>
+<p>Gracias por contarme tu idea. La miro con calma y te contesto por correo.</p>
+<p id="prev" class="eg" hidden>Vista previa: aquí no se ha enviado nada. En la web, el encargo llega al correo con las imágenes.</p>
+<div class="row"><button id="again" type="button">Hacer otro encargo</button></div></section>
+</div></main>
+<script>
+{
+// ===== LO QUE SE CAMBIA: correo, precios, estilos, condiciones =====
+const CORREO='alemarin.ilustracion@gmail.com'; // aquí llegan los encargos cuando la página está en su propia web (FormSubmit)
+const NIVELES=[['Sencillo','Línea limpia, sin color ni fondo.'],['A color','Colores planos y fondo simple.'],['Elaborado','Luces, sombras y fondo completo.']];
+// Textos de nivel propios de un tipo; los demás usan NIVELES
+const NIVELES_DE={portada:[['Sencillo','Personajes con línea y color, fondo suave.'],['Intermedio','Más luces, adornos y detalles.'],['Elaborado','Escena completa con un fondo muy trabajado.']],
+ ilustracion:[['Escena con personajes','Una ilustración con uno o varios personajes.'],['Portada de disco','Para un álbum, un EP o un single.'],['Serie de ilustraciones sencillas','Varias ilustraciones con el mismo estilo.'],['Otro','Algo distinto que tengas en mente.']],
+ retrato:[['Tradicional y en físico','Hecho a mano, con materiales tradicionales.'],['Digital realista','Con texturas, luces y muchos detalles.'],['De línea, sencillo','Solo línea, limpio y con pocos detalles.'],['Otro','Algo distinto que tengas en mente.']]};
+const TIPOS={
+ portada:{n:'Portada de libro',t:'Incluye contraportada y lomo.',p:[[250,350],[300,550],[450,700]]},
+ ilustracion:{n:'Ilustración',t:'Una escena, un disco o para una marca.',p:[[250,400],[250,400],[50,300],[60,700]]},
+ retrato:{n:'Retrato',t:'De ti, de alguien o de tu mascota.',p:[[200,700],[200,300],[50,100],[60,700]]},
+ otro:{n:'Otro',t:'Algo distinto que tengas en mente.',p:[[60,700]]}
+};
+const CONDICIONES=[['Primero, un boceto','Te lo enseño y, si te gusta, empezamos el proceso.'],['Pago completo','Se paga el encargo una vez aprobado el boceto. Si tienes alguna duda con el pago o mucha dificultad para completar el pago del 100 % de golpe, coméntamelo y podemos ver opciones.'],['Opinas durante el proceso','Te voy enseñando imágenes poco a poco, así que en todo momento puedes dar tu opinión o redirigir el proyecto.'],['Fecha de entrega','Si necesitas una fecha concreta, dímelo antes de empezar y te digo si es posible.']];
+// Imagen de cada estilo, como 'tipo-nivel' (nivel 0, 1 o 2). Sin imagen sale el dibujo de ejemplo.
+const FOTOS={'portada-0':'portada-1.jpg','portada-1':'portada-2.jpg','portada-2':'portada-3.jpg','ilustracion-0':'ilustracion-1.gif','ilustracion-1':'ilustracion-2.gif','ilustracion-2':'ilustracion-3.gif','ilustracion-3':'ilustracion-4.gif','retrato-0':'retrato-1.gif','retrato-1':'retrato-2.gif','retrato-2':'retrato-3.gif','retrato-3':'retrato-4.gif','otro-2':'otro-precio.gif'};
+// Imagen de cada tarjeta de la primera pantalla y qué parte se ve al recortarla
+const INICIO={portada:['portada.gif','45%'],ilustracion:['ilustracion.gif','18%'],retrato:['retrato.gif','52%'],otro:['otro.gif','50%']};
+// =====================================================================
+const f=(d,c,k='')=>`<path class="f ${k}" style="--c:${c}" d="${d}"/>`,n=d=>`<path class="n" d="${d}"/>`,o=(x,y,r,c,k='')=>`<circle class="f ${k}" style="--c:${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const bg=(c,g)=>f('M0 0H300V340H0Z',c,'bg')+`<path class="x" fill="url(#${g})" d="M0 0H300V340H0Z"/>`;
+const DIB={
+portada:bg('#e6f0fb','noche')+`<g class="x" fill="#fff"><circle cx="40" cy="112" r="2.5"/><circle cx="82" cy="146" r="2"/><circle cx="250" cy="104" r="3"/><circle cx="272" cy="162" r="2"/><circle cx="30" cy="190" r="2"/><circle cx="150" cy="86" r="2"/></g>`
++`<circle class="x" cx="180" cy="160" r="82" fill="#fff" opacity=".14"/>`+o(180,160,58,'#fff0c9')+`<g class="x"><circle cx="162" cy="142" r="9" fill="#f6dfa8"/><circle cx="200" cy="172" r="13" fill="#f6dfa8"/></g>`
++f('M0 236Q38 220 75 236T150 236T225 236T300 236V340H0Z','#c9d6f5')+`<path class="x" fill="url(#mar)" d="M0 236Q38 220 75 236T150 236T225 236T300 236V340H0Z"/><path class="x" d="M152 246h60M142 262h84M160 278h50M150 296h66" stroke="#fff0c9" stroke-width="5" stroke-linecap="round" opacity=".7"/>`
++f('M112 128V226H52Q92 190 112 128Z','#fff')+`<path class="x" d="M112 128V226H88Q108 186 112 128Z" fill="#eee3f4"/>`+f('M120 146Q152 186 158 226H120Z','#f7a8c4')+`<path class="x" d="M120 146Q130 190 126 226H120Z" fill="#e88bb0"/>`+n('M116 120V236')
++f('M38 234H172Q160 268 132 268H78Q48 268 38 234Z','#6f6672')+`<path class="x" d="M44 242H168" stroke="#f7a8c4" stroke-width="4"/>`
++f('M0 290Q38 274 75 290T150 290T225 290T300 290V340H0Z','#b3c3ec')+`<path class="x" d="M0 290Q38 274 75 290T150 290T225 290T300 290" fill="none" stroke="#ffffff" stroke-width="3"/>`
++`<text x="150" y="60" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600" font-size="34" style="fill:var(--t)">tu título</text>`,
+ilustracion:bg('#fff0c9','tarde')+f('M50 30H250V236H50Z','#dcebfa')+`<g class="x"><path d="M50 30H250V236H50Z" fill="#fff6e6"/><circle cx="196" cy="98" r="34" fill="#f7a8c4"/><path d="M50 176L104 116L150 164L196 128L250 184V236H50Z" fill="#e3c3e6"/><path d="M50 206Q110 170 160 206T250 200V236H50Z" fill="#cdb4de"/></g>`
++n('M150 30V236M50 130H250M50 30H250V236H50Z')+f('M20 236H280V262H20Z','#fff')+`<path class="x" d="M20 252H280V262H20Z" fill="#ecdfe6"/><path class="x" d="M0 262H300V340H0Z" fill="#f3c6d4"/><path class="x" d="M150 262L70 340H262L250 262Z" fill="#ffffff" opacity=".45"/>`
++f('M150 214Q194 210 186 270Q180 306 206 300','none','x')+f('M84 236Q72 172 98 150Q90 136 92 104L114 122Q126 118 138 122L160 104Q162 136 154 150Q180 172 168 236Z','#6f6672')
++`<path class="x" d="M154 150Q180 172 168 236H146Q164 184 142 152Q152 134 160 104Q162 136 154 150Z" fill="#fbd3de"/><path class="x" d="M100 118l8 10M96 176q10 6 20 2M94 196q12 6 24 2" stroke="#a79dab" stroke-width="4" stroke-linecap="round" fill="none"/>`
++`<path class="n" style="stroke-width:13" d="M160 226Q196 232 190 268Q186 298 212 292"/>`
++f('M214 196H262L254 236H222Z','#f7a8c4')+`<path class="x" d="M244 196H262L254 236H240Z" fill="#e88bb0"/>`+f('M238 196Q206 178 208 140Q238 150 238 196Z','#cfe6d6')+f('M238 196Q236 150 268 134Q276 174 238 196Z','#cfe6d6')+f('M238 196Q222 150 240 112Q258 152 238 196Z','#dff0e2')+`<path class="x" d="M238 196V126M238 196Q222 176 214 152M238 196Q250 170 264 146" stroke="#9dbfae" stroke-width="2.5" fill="none"/>`,
+retrato:bg('#cfe6d6','fondo')+`<g class="x"><circle cx="150" cy="142" r="118" fill="#fff0c9" opacity=".9"/><path d="M14 330Q10 250 46 210Q62 268 30 340ZM286 330Q294 240 252 204Q236 262 270 340Z" fill="#d4ead9"/></g>`
++f('M150 42Q226 42 226 130Q226 196 246 236H54Q74 196 74 130Q74 42 150 42Z','#a98a94')+`<path class="x" d="M190 56Q226 74 226 130Q226 196 246 236H206Q216 130 190 56Z" fill="#8d6f7b"/><path class="x" d="M88 110Q84 180 72 226M100 84Q90 130 92 200" stroke="#d8bcc6" stroke-width="4" fill="none" stroke-linecap="round"/>`
++f('M36 340Q40 264 126 250H174Q260 264 264 340Z','#fff0c9')+`<path class="x" d="M196 253Q260 270 264 340H214Q220 290 196 253Z" fill="#f3d9a6"/>`
++f('M128 200H172V254Q150 280 128 254Z','#fbd5c8')+`<path class="x" d="M128 212Q150 232 172 212V230Q150 246 128 224Z" fill="#efb9ab"/>`
++f('M100 126Q100 84 150 84Q200 84 200 126Q200 218 150 218Q100 218 100 126Z','#ffe6dc')+`<path class="x" d="M184 92Q200 104 200 126Q200 218 150 218Q190 190 184 92Z" fill="#f9d3c6"/><g class="x" fill="#f9a9bd" opacity=".6"><circle cx="118" cy="172" r="12"/><circle cx="180" cy="172" r="12"/></g>`
++f('M92 138Q92 66 150 66Q208 66 208 138Q186 124 172 96Q144 128 92 138Z','#a98a94')+`<path class="x" d="M108 118Q144 108 164 84" stroke="#d8bcc6" stroke-width="4" fill="none" stroke-linecap="round"/>`
++`<g fill="#6f6672"><circle cx="128" cy="154" r="5.5"/><circle cx="172" cy="154" r="5.5"/></g><g class="x" fill="#fff"><circle cx="130" cy="152" r="2"/><circle cx="174" cy="152" r="2"/></g>`+n('M118 142Q127 136 136 141M164 141Q173 136 182 142M151 158L146 176H153M136 192Q150 203 164 192')
++o(98,184,7,'#f7a8c4')+o(202,184,7,'#f7a8c4'),
+otro:f('M0 0H300V340H0Z','#c9d6f5','bg')+f('M58 74L212 50L244 256L90 280Z','#fff')+`<path d="M92 128Q124 88 150 124T206 112" fill="none" stroke="#f7a8c4" stroke-width="9" stroke-linecap="round"/><path d="M100 172L196 157M106 206L160 198" stroke="#fbd3de" stroke-width="9" stroke-linecap="round"/>`
++f('M150 238L240 118L268 139L178 259L144 274Z','#fff0c9')+f('M150 238L178 259L144 274Z','#ffdcc4')+f('M240 118L252 102Q262 94 274 103Q287 114 279 125L268 139Z','#f7a8c4')+f('M153 257L162 266L144 274Z','#6f6672')
+};
+const $=i=>document.getElementById(i);
+const niveles=()=>NIVELES_DE[s.tipo]||NIVELES;
+const pic=(t,l)=>FOTOS[t+'-'+l]?`<img src="${FOTOS[t+'-'+l]}" alt="">`:`<svg class="l${l+1}" style="--t:#6f6672" viewBox="0 0 300 340" aria-hidden="true">${DIB[t]}</svg>`;
+const PASOS=['tipo','estilo','precio','cond','port','idea'],CAMPOS=['nombre','correo','idea','plazo'];
+const ONLINE=/(^|\.)alemf\.es$|\.(vercel\.app|github\.io)$/.test(location.hostname);let fotos=[];
+let s={paso:'tipo',tipo:null,nivel:null};
+const precio=()=>TIPOS[s.tipo].p[s.nivel],euros=()=>precio()[0]+' a '+precio()[1]+' €';
+const nombre=()=>TIPOS[s.tipo].n+(s.tipo=='otro'?'':(s.tipo=='portada'?', estilo ':': ')+niveles()[s.nivel][0].toLowerCase());
+function pinta(foco){
+ for(const p of [...PASOS,'no','gracias'])$('s-'+p).hidden=p!=s.paso;
+ $('back').hidden=['tipo','no','gracias'].includes(s.paso);
+ const w=PASOS.indexOf(s.paso)<0?100:Math.round((PASOS.indexOf(s.paso)+1)/PASOS.length*100);
+ $('bar').firstChild.style.width=w+'%';$('num').textContent=s.paso=='gracias'?'enviado':s.paso=='no'?'hasta pronto':'paso '+(PASOS.indexOf(s.paso)+1)+' de '+PASOS.length;$('bar').setAttribute('aria-valuenow',w);
+ if(!$('types').children.length)$('types').innerHTML=Object.entries(TIPOS).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==s.tipo}"><img src="${INICIO[k][0]}" alt="" style="object-position:${INICIO[k][1]} 50%"><b>${t.n}</b><span>${t.t}</span></button>`).join('');
+ for(const b of $('types').children)b.setAttribute('aria-pressed',b.dataset.k==s.tipo);
+ if(s.tipo&&s.tipo!='otro'){const il=s.tipo!='portada';$('styles').className='grid'+(il?' cuatro':'');$('tit').textContent=il?'¿Qué tipo de '+TIPOS[s.tipo].n.toLowerCase()+' quieres?':'¿Qué estilo se parece más a tu idea?';$('sub').textContent=il?'Elige la opción que más se acerque a lo que buscas.':'No tiene que ser idéntico. Elige el nivel de acabado que más se acerque.';
+ $('nota').textContent=FOTOS[s.tipo+'-0']?'Estas imágenes han sido cogidas de Pinterest, no son trabajos míos. Más adelante te adjuntaré mi portfolio.':'Dibujos de ejemplo. Más adelante te adjuntaré mi portfolio.',$('styles').innerHTML=niveles().map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===s.nivel}">${pic(s.tipo,i)}<b>${v[0]}</b><span>${v[1]}</span></button>`).join('')}
+ if(s.nivel!==null){$('pic').innerHTML=pic(s.tipo,s.tipo=='otro'?2:s.nivel);$('what').textContent=nombre();$('expl').textContent=s.tipo=='otro'||s.nivel==3?'Mis precios son muy diferentes dependiendo del encargo. El exacto te lo confirmo antes de empezar.':'El precio exacto depende de los detalles y te lo confirmo antes de empezar.';$('range').textContent=precio()[0]+'–'+precio()[1]+' €'}
+ $('agree').disabled=!$('accept').checked;
+ if(foco){scrollTo(0,0);$('s-'+s.paso).querySelector('h1').focus({preventScroll:true})}
+}
+const ir=p=>{s.paso=p;pinta(true)};
+$('types').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(s.tipo!=b.dataset.k)s.nivel=null;s.tipo=b.dataset.k;if(s.tipo=='otro'){s.nivel=0;ir('precio')}else ir('estilo')};
+$('styles').onclick=e=>{const b=e.target.closest('button');if(!b)return;s.nivel=+b.dataset.i;ir('precio')};
+$('back').onclick=()=>ir(s.paso=='precio'&&s.tipo=='otro'?'tipo':PASOS[PASOS.indexOf(s.paso)-1]);
+$('lazo').onclick=()=>ir('tipo');$('yes').onclick=()=>ir('cond');$('no').onclick=()=>ir('no');$('other').onclick=()=>ir('tipo');
+$('accept').onchange=()=>$('agree').disabled=!$('accept').checked;$('agree').onclick=()=>ir('port');
+$('form').onsubmit=e=>{e.preventDefault();const mal=!$('nombre').value.trim()?['nombre','Me falta tu nombre.']:!/^\S+@\S+\.\S+$/.test($('correo').value.trim())?['correo','Necesito un correo válido para contestarte.']:!$('idea').value.trim()?['idea','Cuéntame un poco la idea para poder valorarla.']:null;$('err').hidden=!mal;
+ if(mal){$('err').textContent=mal[1];$(mal[0]).focus()}else enviar()};
+$('visto').onclick=()=>ir('idea');
+$('form').oninput=()=>{$('err').hidden=true};
+// Imágenes: se reducen a JPG de 1600 px para que quepan en un correo
+const reduce=async a=>{const b=await createImageBitmap(a),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return new Promise((ok,no)=>c.toBlob(z=>z?ok(z):no(),'image/jpeg',.85))};
+const minis=()=>{$('minis').innerHTML=fotos.map((f,i)=>`<button type="button" data-i="${i}" aria-label="Quitar imagen ${i+1}"><img src="${f.u}" alt=""><span>quitar</span></button>`).join('');$('sube').hidden=fotos.length>=5};
+$('fotos').onchange=async e=>{const L=[...e.target.files];e.target.value='';let m=0;
+ const sobran=L.length>5-fotos.length;
+ for(const a of L){if(fotos.length>=5)break;try{const b=await reduce(a);if(fotos.length<5)fotos.push({b,u:URL.createObjectURL(b)})}catch{m++}}
+ minis();$('err').hidden=!m&&!sobran;$('err').textContent=m?'No he podido abrir alguna imagen. Prueba con JPG o PNG.':'Caben 5 imágenes como máximo.'};
+$('minis').onclick=e=>{const b=e.target.closest('button');if(!b)return;URL.revokeObjectURL(fotos[b.dataset.i].u);fotos.splice(b.dataset.i,1);minis()};
+const enviar=()=>{if(!ONLINE){$('prev').hidden=false;ir('gracias');return}
+ const F=document.createElement('form');F.method='POST';F.enctype='multipart/form-data';F.action='https://formsubmit.co/'+CORREO;F.hidden=true;
+ const D={_subject:'Nuevo encargo: '+nombre()+' ('+$('nombre').value.trim()+')',_template:'table',_next:location.origin+location.pathname+'?enviado=1',Nombre:$('nombre').value.trim(),email:$('correo').value.trim(),Encargo:nombre(),'Rango aceptado':euros(),'Fecha de entrega':$('plazo').value.trim()||'sin fecha concreta',Idea:$('idea').value.trim(),Condiciones:'Aceptadas'};
+ for(const k in D){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=D[k];F.append(i)}
+ fotos.forEach((f,n)=>{const i=document.createElement('input'),d=new DataTransfer();d.items.add(new File([f.b],'referencia-'+(n+1)+'.jpg',{type:'image/jpeg'}));i.type='file';i.name=n?'attachment'+(n+1):'attachment';i.files=d.files;F.append(i)});
+ document.body.append(F);$('make').disabled=true;$('make').textContent='Enviando…';F.submit()};
+addEventListener('pageshow',()=>{$('make').disabled=false;$('make').textContent='Enviar encargo'});
+$('again').onclick=()=>{fotos=[];minis();$('form').reset();$('accept').checked=false;s={paso:'tipo',tipo:null,nivel:null};pinta(true)};
+$('terms').innerHTML=CONDICIONES.map(c=>`<li><b>${c[0]}</b>${c[1]}</li>`).join('');
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({s,ok:$('accept').checked,c:CAMPOS.map(i=>$(i).value)}));
+const inicia=d=>{if(d?.s&&(d.s.tipo===null||TIPOS[d.s.tipo])){s=d.s;$('accept').checked=!!d.ok;CAMPOS.forEach((i,k)=>{if(d.c?.[k]!=null)$(i).value=d.c[k]})}pinta()};
+if(ONLINE&&new URLSearchParams(location.search).has('enviado'))s.paso='gracias';
+pinta();h?.ready?h.ready(inicia):inicia(h?.data);
+}
+</script></body></html>
