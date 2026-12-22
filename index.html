@@ -47,6 +47,7 @@ textarea{resize:vertical}#err{font-weight:600;color:var(--p);margin:12px 0 0}
 #pic img{display:block;width:auto;height:auto;max-width:100%;max-height:340px;border:2px solid var(--line)}
 @media(max-width:559px){.price:has(#pic img){grid-template-columns:minmax(0,1fr)}#pic img{max-height:260px}}
 #folio{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between;border:2px solid var(--line);background:#fff;padding:18px 16px;color:var(--ink);text-decoration:none}#folio:hover{border-color:var(--p)}#folio b{font-size:20px;font-weight:600;color:var(--p)}#folio span{text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#planb{border:2px solid #e9a9c7;background:#fff;padding:14px;margin-top:16px}
 /* dibujos: l1 línea, l2 color plano, l3 elaborado */
 .f{fill:var(--c)}.n{fill:none;stroke:#6f6672;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .l1 .f{fill:#fffdfe;stroke:#6f6672;stroke-width:4;stroke-linejoin:round}.l1 .bg{stroke:none}
@@ -110,7 +111,8 @@ textarea{resize:vertical}#err{font-weight:600;color:var(--p);margin:12px 0 0}
 <div id="sube"><input type="file" id="fotos" accept="image/*" multiple><span aria-hidden="true">+ subir imágenes</span></div>
 <div id="minis"></div>
 <p id="err" role="alert" hidden></p>
-<div class="row"><button class="go" id="make" type="submit">Enviar encargo</button></div></form></section>
+<div class="row"><button class="go" id="make" type="submit">Enviar encargo</button></div>
+<div id="planb" role="alert" hidden><b>No he podido confirmar el envío.</b> No has perdido nada: mándamelo por correo a alemarin.ilustracion@gmail.com. <span id="planfotos">Adjunta también tus imágenes, que no van incluidas.</span><div class="row"><a class="go" id="mailto" href="mailto:alemarin.ilustracion@gmail.com">Abrir mi correo</a></div></div></form></section>
 
 <section id="s-gracias" hidden><h1 tabindex="-1">¡Encargo enviado!</h1>
 <p>Gracias por contarme tu idea. La miro con calma y te contesto por correo.</p>
@@ -120,7 +122,8 @@ textarea{resize:vertical}#err{font-weight:600;color:var(--p);margin:12px 0 0}
 <script>
 {
 // ===== LO QUE SE CAMBIA: correo, precios, estilos, condiciones =====
-const CORREO='alemarin.ilustracion@gmail.com'; // aquí llegan los encargos cuando la página está en su propia web (FormSubmit)
+const CORREO='alemarin.ilustracion@gmail.com'; // para el plan B, si falla el envío
+const ENVIO=''; // dirección del Google Apps Script que manda el correo
 const NIVELES=[['Sencillo','Línea limpia, sin color ni fondo.'],['A color','Colores planos y fondo simple.'],['Elaborado','Luces, sombras y fondo completo.']];
 // Textos de nivel propios de un tipo; los demás usan NIVELES
 const NIVELES_DE={portada:[['Sencillo','Personajes con línea y color, fondo suave.'],['Intermedio','Más luces, adornos y detalles.'],['Elaborado','Escena completa con un fondo muy trabajado.']],
@@ -204,19 +207,27 @@ $('fotos').onchange=async e=>{const L=[...e.target.files];e.target.value='';let 
  for(const a of L){if(fotos.length>=5)break;try{const b=await reduce(a);if(fotos.length<5)fotos.push({b,u:URL.createObjectURL(b)})}catch{m++}}
  minis();$('err').hidden=!m&&!sobran;$('err').textContent=m?'No he podido abrir alguna imagen. Prueba con JPG o PNG.':'Caben 5 imágenes como máximo.'};
 $('minis').onclick=e=>{const b=e.target.closest('button');if(!b)return;URL.revokeObjectURL(fotos[b.dataset.i].u);fotos.splice(b.dataset.i,1);minis()};
-const enviar=()=>{if(!ONLINE){$('prev').hidden=false;ir('gracias');return}
- const F=document.createElement('form');F.method='POST';F.enctype='multipart/form-data';F.action='https://formsubmit.co/'+CORREO;F.hidden=true;
- const D={_subject:'Nuevo encargo: '+nombre()+' ('+$('nombre').value.trim()+')',_template:'table',_next:location.origin+location.pathname+'?enviado=1',Nombre:$('nombre').value.trim(),email:$('correo').value.trim(),Encargo:nombre(),'Rango aceptado':euros(),'Fecha de entrega':$('plazo').value.trim()||'sin fecha concreta',Idea:$('idea').value.trim(),Condiciones:'Aceptadas'};
- for(const k in D){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=D[k];F.append(i)}
- fotos.forEach((f,n)=>{const i=document.createElement('input'),d=new DataTransfer();d.items.add(new File([f.b],'referencia-'+(n+1)+'.jpg',{type:'image/jpeg'}));i.type='file';i.name=n?'attachment'+(n+1):'attachment';i.files=d.files;F.append(i)});
- document.body.append(F);$('make').disabled=true;$('make').textContent='Enviando…';F.submit()};
-addEventListener('pageshow',()=>{$('make').disabled=false;$('make').textContent='Enviar encargo'});
-$('again').onclick=()=>{fotos=[];minis();$('form').reset();$('accept').checked=false;s={paso:'tipo',tipo:null,nivel:null};pinta(true)};
+const base64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(b)});
+const enviar=async()=>{
+ if(!ONLINE){$('prev').hidden=false;ir('gracias');return}
+ const v=i=>$(i).value.trim(),D={nombre:v('nombre'),correo:v('correo'),encargo:nombre(),rango:euros(),fecha:v('plazo')||'sin fecha concreta',idea:v('idea')};
+ $('planb').hidden=true;$('make').disabled=true;$('make').textContent='Enviando…';
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);
+ try{
+  if(!ENVIO)throw 0;
+  const q=await fetch(ENVIO,{method:'POST',signal:c.signal,body:JSON.stringify({...D,fotos:await Promise.all(fotos.map(f=>base64(f.b)))})});
+  if(!(await q.json()).ok)throw 0;
+  ir('gracias');
+ }catch{
+  const m=`Nombre: ${D.nombre}\nCorreo: ${D.correo}\nEncargo: ${D.encargo}\nRango aceptado: ${D.rango}\nFecha de entrega: ${D.fecha}\n\nMi idea: ${D.idea}\n\nHe leído y acepto las condiciones.`;
+  $('mailto').href='mailto:'+CORREO+'?subject='+encodeURIComponent('Nuevo encargo: '+D.encargo)+'&body='+encodeURIComponent(m);
+  $('planfotos').hidden=!fotos.length;$('planb').hidden=false;$('planb').scrollIntoView({block:'center'});
+ }finally{clearTimeout(t);$('make').disabled=false;$('make').textContent='Enviar encargo'}};
+$('again').onclick=()=>{fotos=[];minis();$('planb').hidden=true;$('form').reset();$('accept').checked=false;s={paso:'tipo',tipo:null,nivel:null};pinta(true)};
 $('terms').innerHTML=CONDICIONES.map(c=>`<li><b>${c[0]}</b>${c[1]}</li>`).join('');
 const h=window.claude?.hot;
 h?.snapshot?.(()=>({s,ok:$('accept').checked,c:CAMPOS.map(i=>$(i).value)}));
 const inicia=d=>{if(d?.s&&(d.s.tipo===null||TIPOS[d.s.tipo])){s=d.s;$('accept').checked=!!d.ok;CAMPOS.forEach((i,k)=>{if(d.c?.[k]!=null)$(i).value=d.c[k]})}pinta()};
-if(ONLINE&&new URLSearchParams(location.search).has('enviado'))s.paso='gracias';
 pinta();h?.ready?h.ready(inicia):inicia(h?.data);
 }
 </script></body></html>
